@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>如果你是一隻貓</title>
+
+<style>
+body{
+margin:0;
+padding:0;
+background:#f7f5ef;
+font-family:Arial,"Microsoft JhengHei",sans-serif;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+text-align:center;
+color:#333;
+}
+
+.wrap{
+max-width:420px;
+padding:30px;
+}
+
+.cat{
+font-size:90px;
+animation:float 2s ease-in-out infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0);}
+50%{transform:translateY(-12px);}
+100%{transform:translateY(0);}
+}
+
+h1{
+font-size:34px;
+line-height:1.4;
+margin:20px 0;
+}
+
+p{
+font-size:18px;
+color:#777;
+margin-bottom:35px;
+}
+
+.btn{
+display:inline-block;
+padding:18px 48px;
+background:#111;
+color:white;
+text-decoration:none;
+border-radius:50px;
+font-size:20px;
+transition:0.3s;
+}
+
+.btn:hover{
+background:#333;
+transform:scale(1.05);
+}
+
+.small{
+margin-top:35px;
+font-size:13px;
+color:#aaa;
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrap">
+
+<div class="cat">🐱</div>
+
+<h1>如果你是一隻貓，<br>你會怎麼活？</h1>
+
+<p>12題看見你的貓格人格</p>
+
+<a class="btn" href="#">開始測驗</a>
+
+<div class="small">CAT PERSONALITY QUIZ</div>
+
+</div>
+
+</body>
+</html>
