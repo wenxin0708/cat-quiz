@@ -6,65 +6,90 @@
 <title>如果你是一隻貓</title>
 
 <style>
+*{box-sizing:border-box;}
 body{
 margin:0;
-padding:0;
-background:#f7f5ef;
-font-family:Arial,"Microsoft JhengHei",sans-serif;
+font-family:"Microsoft JhengHei",sans-serif;
+background:#f6f4ee;
+color:#222;
 display:flex;
 justify-content:center;
-align-items:center;
-height:100vh;
-text-align:center;
-color:#333;
-}
-
-.wrap{
-max-width:420px;
 padding:30px;
+min-height:100vh;
 }
 
-.cat{
-font-size:90px;
-animation:float 2s ease-in-out infinite;
+.card{
+width:100%;
+max-width:760px;
+background:white;
+border-radius:24px;
+padding:28px;
+box-shadow:0 10px 30px rgba(0,0,0,.08);
 }
 
-@keyframes float{
-0%{transform:translateY(0);}
-50%{transform:translateY(-12px);}
-100%{transform:translateY(0);}
-}
+.center{text-align:center;}
 
 h1{
+margin:10px 0;
 font-size:34px;
 line-height:1.4;
-margin:20px 0;
 }
 
-p{
-font-size:18px;
+.sub{
 color:#777;
-margin-bottom:35px;
+margin-bottom:25px;
 }
 
-.btn{
-display:inline-block;
-padding:18px 48px;
-background:#111;
-color:white;
-text-decoration:none;
-border-radius:50px;
-font-size:20px;
-transition:0.3s;
+button{
+width:100%;
+border:none;
+padding:18px;
+border-radius:16px;
+font-size:18px;
+cursor:pointer;
+transition:.2s;
+margin-top:12px;
+font-family:"Microsoft JhengHei",sans-serif;
 }
 
-.btn:hover{
-background:#333;
-transform:scale(1.05);
+.main-btn{
+background:#222;
+color:#fff;
+}
+
+.main-btn:hover{opacity:.9;}
+
+.option{
+background:#f4f4f4;
+text-align:left;
+line-height:1.6;
+}
+
+.option:hover{
+background:#ece7dc;
+transform:translateY(-2px);
+}
+
+.progress{
+font-size:14px;
+color:#888;
+margin-bottom:12px;
+}
+
+.result{
+font-size:52px;
+margin:10px 0;
+}
+
+.desc{
+font-size:18px;
+line-height:1.8;
+color:#555;
+margin-top:12px;
 }
 
 .small{
-margin-top:35px;
+margin-top:25px;
 font-size:13px;
 color:#aaa;
 }
@@ -73,19 +98,191 @@ color:#aaa;
 
 <body>
 
-<div class="wrap">
+<div class="card" id="app"></div>
 
-<div class="cat">🐱</div>
+<script>
+const questions = [
+{
+q:"Q1. 你窩在陽台上曬太陽，微風吹過毛，遠處傳來腳步聲，一個陌生人經過巷口，你會？",
+a:[
+["A. 立刻走過去聞聞，甚至蹭一下","E"],
+["B. 留在原地觀察對方動靜","I"],
+["C. 悄悄移動到更隱蔽的地方","I"]
+]
+},
+{
+q:"Q2. 午後很安靜，主人坐在沙發上滑手機，空氣有點慵懶，你會？",
+a:[
+["A. 主動跳上去，在他身上踩踩討摸","E"],
+["B. 靜靜坐在旁邊陪著","I"],
+["C. 完全不靠近，各過各的","I"]
+]
+},
+{
+q:"Q3. 一整天在街區遊走，沒遇到任何熟悉的貓或人，你會？",
+a:[
+["A. 開始找人或想辦法引起注意","E"],
+["B. 自己巡視、觀察，也能過得很好","I"],
+["C. 找個舒服的地方睡一整天","I"]
+]
+},
+{
+q:"Q4. 麻雀停在欄杆上，距離剛好，你的眼睛慢慢瞇起，你會？",
+a:[
+["A. 專注牠的動作，抓準時機準備撲","S"],
+["B. 一邊看一邊在腦中預演各種撲法","N"],
+["C. 看一看就轉頭去做別的事","N"]
+]
+},
+{
+q:"Q5. 桌上有一個遙控器，微微懸空在桌子邊緣，你會？",
+a:[
+["A. 用爪子慢慢推…再推一點…掉下去！好爽","S"],
+["B. 觀察一下，確認會不會被發現再決定","N"],
+["C. 完全沒興趣，那不是你的東西","N"]
+]
+},
+{
+q:"Q6. 你走進一個陌生巷子，氣味複雜、聲音很多，你會？",
+a:[
+["A. 一步一步確認環境，每個角落都聞過","S"],
+["B. 大致看一眼就開始自由探索","N"],
+["C. 找個舒服的地方直接待下來","N"]
+]
+},
+{
+q:"Q7. 你發現另一隻貓今天縮在角落，看起來有點低落，你會？",
+a:[
+["A. 覺得那是牠的狀態，不太干涉","T"],
+["B. 靠近一點點，陪在附近","F"],
+["C. 嘗試接近並關心牠","F"]
+]
+},
+{
+q:"Q8. 你走路時不小心被主人踩到尾巴，嚇了一跳，你會？",
+a:[
+["A. 立刻拉開距離，避免再發生","T"],
+["B. 有點委屈，但還是會靠過去","F"],
+["C. 直接炸毛或表達不爽","F"]
+]
+},
+{
+q:"Q9. 你準備找地方睡覺，環境很安靜，你會？",
+a:[
+["A. 選一個安全、穩定、不易被打擾的位置","T"],
+["B. 選一個讓自己覺得最舒服的地方","F"],
+["C. 看當下感覺，隨便找個地方窩著","F"]
+]
+},
+{
+q:"Q10. 每天在街區活動，你通常？",
+a:[
+["A. 有固定的巡邏路線和時間","J"],
+["B. 大致有範圍，但不完全固定路線","P"],
+["C. 完全隨機，想到哪就去哪","P"]
+]
+},
+{
+q:"Q11. 每天固定時間差不多到了，你開始感覺肚子餓，你會？",
+a:[
+["A. 準時出現在碗旁，等著吃飯","J"],
+["B. 有時候會去，有時候不一定","P"],
+["C. 想到才去，完全看心情","P"]
+]
+},
+{
+q:"Q12. 凌晨突然醒來，整個家很安靜，你的眼睛在黑暗中發亮，你會？",
+a:[
+["A. 按照固定路線巡視一圈","J"],
+["B. 想去哪就去哪，隨意走動","P"],
+["C. 突然暴衝，開始一場夜間跑酷","P"]
+]
+}
+];
 
+const resultMap = {
+INTJ:["INTJ","黑貓軍師","冷靜、神秘、觀察全局的策略家"],
+INTP:["INTP","俄羅斯藍貓","安靜聰明，沉浸在自己的世界"],
+ENTJ:["ENTJ","孟加拉貓","氣場強大，主動掌控局面"],
+ENTP:["ENTP","阿比西尼亞貓","聰明調皮，腦袋轉超快"],
+INFJ:["INFJ","布偶貓","溫柔深沉，懂人心"],
+INFP:["INFP","挪威森林貓","浪漫敏感，自帶故事感"],
+ENFJ:["ENFJ","伯曼貓","親人有魅力，很會照顧大家"],
+ENFP:["ENFP","橘貓","熱情可愛，走到哪都熱鬧"],
+ISTJ:["ISTJ","英國短毛貓","穩定可靠，重視秩序"],
+ISFJ:["ISFJ","曼赤肯","溫暖貼心，默默守護型"],
+ESTJ:["ESTJ","美國短毛貓","有效率、有原則"],
+ESFJ:["ESFJ","波斯貓","愛社交，也愛被寵愛"],
+ISTP:["ISTP","虎斑貓","獨立務實，行動派"],
+ISFP:["ISFP","蘇格蘭摺耳貓","安靜療癒，享受生活"],
+ESTP:["ESTP","暹羅貓","膽大愛玩，現場王者"],
+ESFP:["ESFP","金吉拉","華麗可愛，全場焦點"]
+};
+
+let current = 0;
+let score = {E:0,I:0,S:0,N:0,T:0,F:0,J:0,P:0};
+
+function renderHome(){
+app.innerHTML = `
+<div class="center">
+<div style="font-size:80px;">🐱</div>
 <h1>如果你是一隻貓，<br>你會怎麼活？</h1>
-
-<p>12題看見你的貓格人格</p>
-
-<a class="btn" href="#">開始測驗</a>
-
+<div class="sub">12題看見你的貓格人格</div>
+<button class="main-btn" onclick="renderQuestion()">開始測驗</button>
 <div class="small">CAT PERSONALITY QUIZ</div>
-
 </div>
+`;
+}
+
+function renderQuestion(){
+let q = questions[current];
+app.innerHTML = `
+<div class="progress">第 ${current+1} / 12 題</div>
+<h2>${q.q}</h2>
+${q.a.map(x=>`<button class="option" onclick="pick('${x[1]}')">${x[0]}</button>`).join("")}
+`;
+}
+
+function pick(type){
+score[type]++;
+current++;
+
+if(current < questions.length){
+renderQuestion();
+}else{
+showResult();
+}
+}
+
+function showResult(){
+let type =
+(score.E>=score.I?"E":"I")+
+(score.S>=score.N?"S":"N")+
+(score.T>=score.F?"T":"F")+
+(score.J>=score.P?"J":"P");
+
+let r = resultMap[type];
+
+app.innerHTML = `
+<div class="center">
+<div class="result">🐾</div>
+<h1>${type}</h1>
+<h2>${r[1]}</h2>
+<div class="desc">${r[2]}</div>
+<button class="main-btn" onclick="restart()">再測一次</button>
+<div class="small">分享給朋友看看他是哪種貓</div>
+</div>
+`;
+}
+
+function restart(){
+current=0;
+score={E:0,I:0,S:0,N:0,T:0,F:0,J:0,P:0};
+renderHome();
+}
+
+renderHome();
+</script>
 
 </body>
 </html>
